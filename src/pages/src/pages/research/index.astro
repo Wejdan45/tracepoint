@@ -1,0 +1,466 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const researchTranslations = {
+  en: {
+    eyebrow: "TRACEPOINT / RESEARCH ARCHIVE",
+    title: "Research & Investigations",
+    description:
+      "Technical investigations, defensive research, and evidence-driven analysis of cybersecurity threats and techniques.",
+    featured: "FEATURED INVESTIGATION",
+    status: "PUBLISHED",
+    category: "DETECTION ENGINEERING",
+    investigationTitle:
+      "Beyond the Trusted Binary: Detecting MSBuild Abuse Through Behavioral Analysis",
+    investigationDescription:
+      "An investigation into trusted binary abuse, process behavior, Windows telemetry, and defensive detection opportunities.",
+    read: "READ INVESTIGATION",
+    domains: "RESEARCH DOMAINS",
+    domain1: "Detection Engineering",
+    domain2: "Threat Hunting",
+    domain3: "Incident Response",
+    domain4: "Threat Intelligence",
+    domain5: "Digital Forensics",
+    domain6: "Security Analysis",
+    standard: "OUR RESEARCH STANDARD",
+    standardText:
+      "Every investigation should go beyond assumptions. We focus on technical context, observable evidence, reproducible analysis, and defensive value.",
+    footer: "More investigations will be published as research progresses."
+  },
+  ar: {
+    eyebrow: "ترايس بوينت / أرشيف الأبحاث",
+    title: "الأبحاث والتحقيقات",
+    description:
+      "تحقيقات تقنية وأبحاث دفاعية وتحليلات قائمة على الأدلة للتهديدات والتقنيات السيبرانية.",
+    featured: "تحقيق مميز",
+    status: "منشور",
+    category: "هندسة الكشف",
+    investigationTitle:
+      "ما وراء الملفات التنفيذية الموثوقة: اكتشاف إساءة استخدام MSBuild من خلال التحليل السلوكي",
+    investigationDescription:
+      "تحقيق تقني في إساءة استخدام الملفات التنفيذية الموثوقة، وسلوك العمليات، وسجلات Windows، وفرص الكشف الدفاعي.",
+    read: "اقرأ التحقيق",
+    domains: "مجالات البحث",
+    domain1: "هندسة الكشف",
+    domain2: "البحث عن التهديدات",
+    domain3: "الاستجابة للحوادث",
+    domain4: "استخبارات التهديدات",
+    domain5: "التحليل الجنائي الرقمي",
+    domain6: "التحليل الأمني",
+    standard: "معاييرنا البحثية",
+    standardText:
+      "يجب أن يتجاوز كل تحقيق الافتراضات. نركز على السياق التقني، والأدلة القابلة للملاحظة، والتحليل القابل لإعادة التنفيذ، والقيمة الدفاعية.",
+    footer: "سيتم نشر المزيد من التحقيقات مع تقدم الأبحاث."
+  }
+};
+---
+
+<BaseLayout
+  title="Research & Investigations — TracePoint"
+  description="Independent cybersecurity research and technical investigations."
+>
+  <main class="research-page">
+
+    <header class="research-hero">
+      <div class="eyebrow">
+        <span class="status-dot"></span>
+        <span data-i18n="eyebrow">{researchTranslations.en.eyebrow}</span>
+      </div>
+
+      <h1 data-i18n="title">{researchTranslations.en.title}</h1>
+
+      <p class="hero-description" data-i18n="description">
+        {researchTranslations.en.description}
+      </p>
+
+      <div class="hero-line"></div>
+    </header>
+
+    <section class="featured-section">
+      <div class="section-heading">
+        <span class="section-index">01</span>
+        <span data-i18n="featured">{researchTranslations.en.featured}</span>
+      </div>
+
+      <article class="research-card">
+        <div class="card-top">
+          <span class="category" data-i18n="category">
+            {researchTranslations.en.category}
+          </span>
+
+          <span class="published">
+            <span class="published-dot"></span>
+            <span data-i18n="status">{researchTranslations.en.status}</span>
+          </span>
+        </div>
+
+        <div class="card-content">
+          <div class="research-id">TP-001</div>
+
+          <h2 data-i18n="investigationTitle">
+            {researchTranslations.en.investigationTitle}
+          </h2>
+
+          <p data-i18n="investigationDescription">
+            {researchTranslations.en.investigationDescription}
+          </p>
+
+          <a
+            class="read-link"
+            href={`${base}/research/msbuild-abuse/`}
+          >
+            <span data-i18n="read">{researchTranslations.en.read}</span>
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+
+        <div class="card-watermark">TP / 001</div>
+      </article>
+    </section>
+
+    <section class="domains-section">
+      <div class="section-heading">
+        <span class="section-index">02</span>
+        <span data-i18n="domains">{researchTranslations.en.domains}</span>
+      </div>
+
+      <div class="domains-grid">
+        <div class="domain-item">
+          <span class="domain-number">01</span>
+          <span data-i18n="domain1">{researchTranslations.en.domain1}</span>
+        </div>
+
+        <div class="domain-item">
+          <span class="domain-number">02</span>
+          <span data-i18n="domain2">{researchTranslations.en.domain2}</span>
+        </div>
+
+        <div class="domain-item">
+          <span class="domain-number">03</span>
+          <span data-i18n="domain3">{researchTranslations.en.domain3}</span>
+        </div>
+
+        <div class="domain-item">
+          <span class="domain-number">04</span>
+          <span data-i18n="domain4">{researchTranslations.en.domain4}</span>
+        </div>
+
+        <div class="domain-item">
+          <span class="domain-number">05</span>
+          <span data-i18n="domain5">{researchTranslations.en.domain5}</span>
+        </div>
+
+        <div class="domain-item">
+          <span class="domain-number">06</span>
+          <span data-i18n="domain6">{researchTranslations.en.domain6}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="standard-section">
+      <div class="section-heading">
+        <span class="section-index">03</span>
+        <span data-i18n="standard">{researchTranslations.en.standard}</span>
+      </div>
+
+      <p class="standard-text" data-i18n="standardText">
+        {researchTranslations.en.standardText}
+      </p>
+
+      <div class="archive-footer" data-i18n="footer">
+        {researchTranslations.en.footer}
+      </div>
+    </section>
+
+  </main>
+</BaseLayout>
+
+<script define:vars={{ researchTranslations }}>
+  function applyResearchLanguage(language) {
+    const selected = researchTranslations[language] || researchTranslations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.getAttribute("data-i18n");
+
+      if (selected[key]) {
+        element.textContent = selected[key];
+      }
+    });
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }
+
+  const savedLanguage =
+    localStorage.getItem("tracepoint-language") || "en";
+
+  applyResearchLanguage(savedLanguage);
+
+  window.addEventListener("tracepoint-language-change", (event) => {
+    applyResearchLanguage(event.detail.language);
+  });
+</script>
+
+<style>
+  .research-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 85px 24px 100px;
+  }
+
+  .research-hero {
+    padding: 35px 0 65px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow,
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .status-dot,
+  .published-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+
+  .research-hero h1 {
+    margin: 28px 0 16px;
+    color: var(--text);
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .hero-line {
+    width: 75px;
+    height: 3px;
+    margin-top: 35px;
+    background: var(--cyan);
+  }
+
+  .featured-section,
+  .domains-section,
+  .standard-section {
+    padding-top: 65px;
+  }
+
+  .section-heading {
+    margin-bottom: 25px;
+  }
+
+  .section-index {
+    color: var(--muted);
+  }
+
+  .research-card {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    transition: border-color .25s, transform .25s;
+  }
+
+  .research-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .category,
+  .published {
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .category {
+    color: var(--cyan);
+  }
+
+  .published {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a5d6b2;
+  }
+
+  .published-dot {
+    width: 6px;
+    height: 6px;
+    background: #70d99a;
+    box-shadow: 0 0 8px #70d99a;
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    padding: 55px 0 15px;
+  }
+
+  .research-id {
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+  }
+
+  .card-content h2 {
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: clamp(23px, 3.5vw, 34px);
+    line-height: 1.35;
+  }
+
+  .card-content p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .read-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    color: var(--cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    text-decoration: none;
+    letter-spacing: .7px;
+  }
+
+  .read-link:hover {
+    gap: 18px;
+  }
+
+  .arrow {
+    font-size: 17px;
+  }
+
+  .card-watermark {
+    position: absolute;
+    right: 25px;
+    bottom: 20px;
+    color: var(--line);
+    font-family: "DM Mono", monospace;
+    font-size: 45px;
+    font-weight: 800;
+    opacity: .5;
+    pointer-events: none;
+  }
+
+  .domains-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .domain-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 75px;
+    padding: 20px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .domain-number {
+    color: var(--cyan);
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+  }
+
+  .standard-text {
+    max-width: 780px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+  }
+
+  .archive-footer {
+    margin-top: 45px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-family: "DM Mono", monospace;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  html[dir="rtl"] .research-page {
+    text-align: right;
+  }
+
+  html[dir="rtl"] .eyebrow,
+  html[dir="rtl"] .section-heading {
+    letter-spacing: 0;
+  }
+
+  html[dir="rtl"] .card-watermark {
+    right: auto;
+    left: 25px;
+  }
+
+  html[dir="rtl"] .read-link {
+    font-family: inherit;
+  }
+
+  @media (max-width: 700px) {
+    .research-page {
+      padding: 55px 18px 75px;
+    }
+
+    .research-card {
+      padding: 22px;
+    }
+
+    .domains-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-watermark {
+      font-size: 30px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .domains-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
