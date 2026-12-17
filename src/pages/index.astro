@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const base = import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 const investigations = [
   {
@@ -10,7 +10,7 @@ const investigations = [
     status: "PUBLISHED",
     title: "Beyond the Trusted Binary: Detecting MSBuild Abuse Through Behavioral Analysis",
     desc: "An investigation into trusted binary abuse, process behavior, Windows telemetry, and defensive detection opportunities.",
-    link: `${base}research/msbuild-abuse/`,
+    link: `${base}/research/msbuild-abuse/`,
     action: "READ INVESTIGATION"
   },
   {
@@ -96,11 +96,11 @@ const editorial = [
         </p>
 
         <div class="actions">
-          <a class="button primary" href={`${base}research/`}>
+          <a class="button primary" href={`${base}/research/`}>
             Explore research <span>↗</span>
           </a>
 
-          <a class="button" href={`${base}about/`}>
+          <a class="button" href={`${base}/about/`}>
             About TracePoint
           </a>
         </div>
@@ -242,7 +242,7 @@ const editorial = [
             and how telemetry can support detection.
           </p>
 
-          <a class="read-link" href={`${base}research/msbuild-abuse/`}>
+          <a class="read-link" href={`${base}/research/msbuild-abuse/`}>
             READ THE INVESTIGATION ↗
           </a>
         </div>
@@ -262,7 +262,7 @@ const editorial = [
           <h2>Research & field notes</h2>
         </div>
 
-        <a class="read-link" href={`${base}research/`}>
+        <a class="read-link" href={`${base}/research/`}>
           VIEW RESEARCH ARCHIVE ↗
         </a>
       </div>
@@ -395,7 +395,7 @@ const editorial = [
         what defenders can do with the findings.
       </p>
 
-      <a class="button primary" href={`${base}about/`}>
+      <a class="button primary" href={`${base}/about/`}>
         Discover our approach <span>↗</span>
       </a>
 
