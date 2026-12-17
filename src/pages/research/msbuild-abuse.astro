@@ -1,1 +1,131 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
 
+<BaseLayout
+  title="MSBuild Abuse: Behavioral Detection | TracePoint"
+  description="A defensive security investigation into MSBuild abuse, behavioral detection, and SOC investigation techniques."
+>
+  <section class="wrap" style="padding-top: 70px; padding-bottom: 100px;">
+    <p class="mono" style="color: var(--accent);">TRACEPOINT / RESEARCH / TP-001</p>
+
+    <h1 style="font-size: clamp(2.5rem, 6vw, 4.5rem); max-width: 950px;">
+      Beyond the Trusted Binary: Detecting MSBuild Abuse Through Behavioral Analysis
+    </h1>
+
+    <p style="max-width: 750px; font-size: 1.2rem; line-height: 1.8; color: var(--muted);">
+      Investigating how a legitimate Microsoft build utility can become an execution
+      mechanism, and how defenders can identify suspicious behavior through telemetry
+      and contextual analysis.
+    </p>
+
+    <div style="margin: 35px 0; padding: 22px; border-left: 3px solid var(--accent); background: var(--surface);">
+      <p class="mono">RESEARCH PROFILE</p>
+      <p><strong>Researcher:</strong> Wejdan Al-Hajeri</p>
+      <p><strong>Domain:</strong> Blue Team / Threat Hunting / Detection Engineering</p>
+      <p><strong>Focus:</strong> Behavioral analysis and defensive detection</p>
+      <p><strong>Status:</strong> Initial research publication</p>
+    </div>
+
+    <h2>01. Executive Summary</h2>
+    <p>
+      MSBuild is a legitimate Microsoft build platform used to compile and process
+      software projects. However, its ability to process project files can also be
+      abused as a proxy for executing code.
+    </p>
+    <p>
+      This investigation examines the defensive implications of MSBuild abuse,
+      focusing on process behavior, Windows telemetry, detection opportunities,
+      and investigation workflows relevant to Security Operations Centers (SOCs).
+    </p>
+
+    <h2>02. Technical Background</h2>
+    <p>
+      Microsoft Build Engine (MSBuild) is a platform for building applications.
+      It processes project files that define build tasks and dependencies.
+      Its legitimate presence in development environments makes simple
+      process-name detection insufficient.
+    </p>
+
+    <h2>03. MITRE ATT&CK Mapping</h2>
+    <p>
+      <strong>Technique:</strong> T1127.001 – Trusted Developer Utilities Proxy Execution: MSBuild.
+    </p>
+    <p>
+      This technique describes the abuse of MSBuild to execute code through
+      trusted developer functionality.
+    </p>
+    <p>
+      <a href="https://attack.mitre.org/techniques/T1127/001/" target="_blank" rel="noopener noreferrer">
+        MITRE ATT&CK – T1127.001
+      </a>
+    </p>
+
+    <h2>04. Defensive Telemetry</h2>
+    <p>
+      Useful investigation sources include Sysmon Process Create events (Event ID 1),
+      Windows Security process creation events (Event ID 4688), command-line
+      information, parent-child relationships, and file activity.
+    </p>
+
+    <h2>05. Detection Approach</h2>
+    <p>
+      Effective detection should consider execution context rather than relying
+      exclusively on the presence of MSBuild.exe.
+    </p>
+    <p>Potential investigation signals include:</p>
+    <ul>
+      <li>Unusual parent processes launching MSBuild.</li>
+      <li>Unexpected command-line arguments or project file locations.</li>
+      <li>Execution from temporary or user-writable directories.</li>
+      <li>Unusual child processes spawned by MSBuild.</li>
+      <li>Suspicious network or file activity associated with the process.</li>
+    </ul>
+
+    <h2>06. SOC Investigation Workflow</h2>
+    <ol>
+      <li>Identify the MSBuild process and its execution context.</li>
+      <li>Review parent and child process relationships.</li>
+      <li>Inspect command-line arguments and referenced project files.</li>
+      <li>Correlate process activity with file, network, and endpoint telemetry.</li>
+      <li>Determine whether the behavior is consistent with authorized development activity.</li>
+      <li>Document findings and escalate confirmed suspicious activity.</li>
+    </ol>
+
+    <h2>07. Research Limitations</h2>
+    <p>
+      This initial publication presents a defensive investigation framework.
+      No experimental detection results or performance measurements are claimed
+      at this stage. These will require controlled testing and documented evidence.
+    </p>
+
+    <h2>08. References</h2>
+    <ul>
+      <li>
+        <a href="https://attack.mitre.org/techniques/T1127/001/" target="_blank" rel="noopener noreferrer">
+          MITRE ATT&CK – MSBuild
+        </a>
+      </li>
+      <li>
+        <a href="https://attack.mitre.org/detectionstrategies/DET0556/" target="_blank" rel="noopener noreferrer">
+          MITRE ATT&CK – Detection Strategy DET0556
+        </a>
+      </li>
+      <li>
+        <a href="https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild" target="_blank" rel="noopener noreferrer">
+          Microsoft Learn – MSBuild
+        </a>
+      </li>
+      <li>
+        <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon" target="_blank" rel="noopener noreferrer">
+          Microsoft Sysinternals – Sysmon
+        </a>
+      </li>
+    </ul>
+
+    <div style="margin-top: 60px; padding-top: 25px; border-top: 1px solid var(--border);">
+      <p class="mono">TRACEPOINT — FIND THE SIGNAL. PROVE THE CLAIM.</p>
+      <p>Independent Cybersecurity Research Platform</p>
+    </div>
+  </section>
+</BaseLayout>
