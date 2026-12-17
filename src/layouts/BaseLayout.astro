@@ -57,6 +57,13 @@ const isAbout = path.startsWith(`${base}/about`);
           >
             Articles
           </a>
+<a
+  class={path.startsWith(`${base}/tools`) ? "active" : ""}
+  aria-current={path.startsWith(`${base}/tools`) ? "page" : undefined}
+  href={`${base}/tools/`}
+>
+  Tools
+</a>
           <a
             class={isAbout ? "active" : ""}
             aria-current={isAbout ? "page" : undefined}
