@@ -163,7 +163,70 @@ const isAbout = path.startsWith(`${base}/about`);
         });
       })();
     </script>
+<script is:inline>
+  (() => {
+    const button = document.getElementById("language-toggle");
+    if (!button) return;
 
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const footerSpans = document.querySelectorAll(".footer-inner span");
+
+    const translations = {
+      en: {
+        nav: ["Home", "Research", "Articles", "Tools", "About"],
+        footer: "© {year} TracePoint. Independent research.",
+        slogan: "EVIDENCE OVER ASSUMPTION."
+      },
+      ar: {
+        nav: ["الرئيسية", "الأبحاث", "المقالات", "الأدوات", "من نحن"],
+        footer: "© {year} TracePoint. منصة أبحاث مستقلة.",
+        slogan: "الدليل قبل الافتراض."
+      }
+    };
+
+    function setLanguage(lang) {
+      const language = lang === "ar" ? "ar" : "en";
+      const t = translations[language];
+
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+      navLinks.forEach((link, index) => {
+        if (t.nav[index]) link.textContent = t.nav[index];
+      });
+
+      if (footerSpans[0]) {
+        footerSpans[0].textContent = t.footer.replace(
+          "{year}",
+          new Date().getFullYear()
+        );
+      }
+
+      if (footerSpans[1]) {
+        footerSpans[1].textContent = t.slogan;
+      }
+
+      button.textContent = language === "ar" ? "EN" : "AR";
+
+      try {
+        localStorage.setItem("tracepoint-language", language);
+      } catch {}
+    }
+
+    let savedLanguage = "en";
+
+    try {
+      savedLanguage = localStorage.getItem("tracepoint-language") || "en";
+    } catch {}
+
+    setLanguage(savedLanguage);
+
+    button.addEventListener("click", () => {
+      const current = document.documentElement.lang;
+      setLanguage(current === "ar" ? "en" : "ar");
+    });
+  })();
+</script>
     <style is:global>
       .nav-right {
         display: flex;
