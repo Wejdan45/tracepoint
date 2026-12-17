@@ -1,7 +1,13 @@
 ---
 import "../styles/global.css";
-const { title = "TracePoint — Independent Cybersecurity Research", description = "Independent cybersecurity research focused on attack analysis, digital evidence, and defensive security." } = Astro.props;
-const path = Astro.url.pathname;
+
+const {
+  title = "TracePoint — Independent Cybersecurity Research",
+  description = "Independent cybersecurity research focused on attack analysis, digital evidence, and defensive security."
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/+$/, "");
+const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
 ---
 <!doctype html>
 <html lang="en">
@@ -15,15 +21,28 @@ const path = Astro.url.pathname;
   <body>
     <header class="site-header">
       <div class="wrap nav">
-        <a class="brand" href={import.meta.env.BASE_URL}><span class="brand-mark">TP</span> TracePoint</a>
+        <a class="brand" href={`${base}/`}>
+          <span class="brand-mark">TP</span> TracePoint
+        </a>
+
         <nav class="nav-links" aria-label="Main navigation">
-          <a class={path.endsWith("/research") ? "active" : ""} href={`${import.meta.env.BASE_URL}research/`}>Research</a>
-          <a class={path.endsWith("/about") ? "active" : ""} href={`${import.meta.env.BASE_URL}about/`}>About</a>
+          <a
+            class={path.endsWith("/research") ? "active" : ""}
+            href={`${base}/research/`}
+          >Research</a>
+
+          <a
+            class={path.endsWith("/about") ? "active" : ""}
+            href={`${base}/about/`}
+          >About</a>
+
           <a href="mailto:hello@tracepoint.example">Contact</a>
         </nav>
       </div>
     </header>
+
     <main><slot /></main>
+
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <span>© {new Date().getFullYear()} TracePoint. Independent research.</span>
