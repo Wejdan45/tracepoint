@@ -8,7 +8,12 @@ const {
 
 const path = Astro.url.pathname.replace(/\/+$/, "");
 const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+
+const isHome = path === base;
+const isResearch = path.startsWith(`${base}/research`);
+const isAbout = path.startsWith(`${base}/about`);
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -18,35 +23,59 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
     <meta name="theme-color" content="#080b10" />
     <title>{title}</title>
   </head>
+
   <body>
     <header class="site-header">
       <div class="wrap nav">
+
         <a class="brand" href={`${base}/`}>
-          <span class="brand-mark">TP</span> TracePoint
+          <span class="brand-mark">TP</span>
+          TracePoint
         </a>
 
         <nav class="nav-links" aria-label="Main navigation">
+
           <a
-            class={path.endsWith("/research") ? "active" : ""}
+            class={isHome ? "active" : ""}
+            aria-current={isHome ? "page" : undefined}
+            href={`${base}/`}
+          >
+            Home
+          </a>
+
+          <a
+            class={isResearch ? "active" : ""}
+            aria-current={isResearch ? "page" : undefined}
             href={`${base}/research/`}
-          >Research</a>
+          >
+            Research
+          </a>
 
           <a
-            class={path.endsWith("/about") ? "active" : ""}
+            class={isAbout ? "active" : ""}
+            aria-current={isAbout ? "page" : undefined}
             href={`${base}/about/`}
-          >About</a>
+          >
+            About
+          </a>
 
-          <a href="mailto:hello@tracepoint.example">Contact</a>
         </nav>
       </div>
     </header>
 
-    <main><slot /></main>
+    <main>
+      <slot />
+    </main>
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <span>© {new Date().getFullYear()} TracePoint. Independent research.</span>
-        <span class="mono">EVIDENCE OVER ASSUMPTION.</span>
+        <span>
+          © {new Date().getFullYear()} TracePoint. Independent research.
+        </span>
+
+        <span class="mono">
+          EVIDENCE OVER ASSUMPTION.
+        </span>
       </div>
     </footer>
   </body>
