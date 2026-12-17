@@ -260,3 +260,98 @@ a:hover{color:var(--cyan)}
     display: none;
   }
 }
+/* =================================
+   TRACEPOINT - LIGHT MODE
+================================= */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f7fa;
+  --bg-soft: #edf2f6;
+  --panel: #ffffff;
+  --panel2: #eaf1f6;
+
+  --line: rgba(35, 65, 85, .15);
+  --line-strong: rgba(0, 145, 190, .38);
+
+  --text: #142330;
+  --muted: #607586;
+  --soft: #405665;
+
+  --cyan: #008db8;
+  --cyan-dim: rgba(0, 141, 184, .09);
+
+  --lime: #669c21;
+}
+
+/* Page background */
+
+:root[data-theme="light"] body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+:root[data-theme="light"] body:before {
+  background:
+    radial-gradient(ellipse at 76% 10%, rgba(0, 145, 190, .07), transparent 34%),
+    linear-gradient(rgba(40, 90, 120, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 90, 120, .035) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+/* Navigation */
+
+:root[data-theme="light"] .site-header {
+  background: rgba(244, 247, 250, .9);
+}
+
+/* Hero and cards */
+
+:root[data-theme="light"] .signal-card {
+  background: linear-gradient(145deg, #ffffff, #edf4f8);
+}
+
+:root[data-theme="light"] .article-card {
+  background: linear-gradient(145deg, #ffffff, #f0f5f8);
+}
+
+:root[data-theme="light"] .pillar {
+  background: rgba(255, 255, 255, .85);
+}
+
+:root[data-theme="light"] .profile {
+  background: linear-gradient(135deg, #eaf2f7, #ffffff);
+}
+
+:root[data-theme="light"] .cert-card {
+  background: rgba(255, 255, 255, .85);
+}
+
+:root[data-theme="light"] .program-badge {
+  background: rgba(102, 156, 33, .07);
+}
+
+/* Buttons */
+
+:root[data-theme="light"] .button {
+  background: rgba(255, 255, 255, .85);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .button.primary {
+  background: var(--cyan);
+  color: #ffffff;
+}
+
+/* Notices */
+
+:root[data-theme="light"] .notice {
+  color: #31566a;
+}
+
+/* Page sections */
+
+:root[data-theme="light"] .page-hero {
+  background: linear-gradient(110deg, rgba(0, 145, 190, .07), transparent 55%);
+}
