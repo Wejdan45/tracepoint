@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const articles = [
+  { category: "DETECTION ENGINEERING", date: "COMING SOON", title: "From Suspicious Execution to Detection: Investigating MSBuild Abuse", desc: "A lab-based investigation into process behavior, Windows telemetry, and practical detection opportunities.", href: "#" },
+  { category: "THREAT HUNTING", date: "COMING SOON", title: "Building a Hunt from a Single Anomaly", desc: "How to move from an unusual event to a repeatable hypothesis-driven hunt.", href: "#" }
+];
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Independent Cybersecurity Research</div>
+        <h1>Find the signal.<br /><span>Prove the claim.</span></h1>
+        <p class="lead">TracePoint investigates how attacks work, what evidence they leave behind, and how defenders can turn that evidence into detection.</p>
+        <div class="actions">
+          <a class="button primary" href={`${import.meta.env.BASE_URL}research/`}>Explore research ↗</a>
+          <a class="button" href={`${import.meta.env.BASE_URL}about/`}>About TracePoint</a>
+        </div>
+      </div>
+      <aside class="signal-card" aria-label="Research principles">
+        <div class="signal-top"><span>TRACEPOINT / FIELD NOTES</span><span class="signal-dot">● ACTIVE</span></div>
+        <div class="signal-title">RESEARCH PRINCIPLES</div>
+        <div class="signal-line"></div>
+        <div class="signal-row"><span>01 / OBSERVE</span><strong>Collect the evidence</strong></div>
+        <div class="signal-line"></div>
+        <div class="signal-row"><span>02 / VALIDATE</span><strong>Test the hypothesis</strong></div>
+        <div class="signal-line"></div>
+        <div class="signal-row"><span>03 / DETECT</span><strong>Make it actionable</strong></div>
+        <div class="signal-line"></div>
+        <div class="signal-row"><span>STANDARD</span><strong>Evidence over assumption</strong></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">01 / Latest work</div><h2>Research & field notes</h2></div>
+        <p class="section-note">Technical write-ups grounded in observable behavior, reproducible testing, and defensive takeaways.</p>
+      </div>
+      <div class="article-grid">
+        {articles.map((article) => (
+          <article class="article-card">
+            <div class="meta"><span class="tag">{article.category}</span><span>{article.date}</span></div>
+            <h3>{article.title}</h3>
+            <p>{article.desc}</p>
+            <span class="read-link">ARTICLE IN DEVELOPMENT ↗</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / Focus areas</div><h2>What we investigate</h2></div>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><span class="num">01</span><h3>Threat Hunting</h3><p>Investigating attacker behavior through endpoint, network, and identity telemetry.</p></div>
+        <div class="pillar"><span class="num">02</span><h3>Detection Engineering</h3><p>Turning observed techniques into practical detection logic and useful alerts.</p></div>
+        <div class="pillar"><span class="num">03</span><h3>Incident Investigation</h3><p>Reconstructing activity from artifacts, timelines, logs, and corroborating evidence.</p></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

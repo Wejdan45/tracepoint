@@ -1,0 +1,34 @@
+---
+import "../styles/global.css";
+const { title = "TracePoint — Independent Cybersecurity Research", description = "Independent cybersecurity research focused on attack analysis, digital evidence, and defensive security." } = Astro.props;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080b10" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href={import.meta.env.BASE_URL}><span class="brand-mark">TP</span> TracePoint</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class={path.endsWith("/research") ? "active" : ""} href={`${import.meta.env.BASE_URL}research/`}>Research</a>
+          <a class={path.endsWith("/about") ? "active" : ""} href={`${import.meta.env.BASE_URL}about/`}>About</a>
+          <a href="mailto:hello@tracepoint.example">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© {new Date().getFullYear()} TracePoint. Independent research.</span>
+        <span class="mono">EVIDENCE OVER ASSUMPTION.</span>
+      </div>
+    </footer>
+  </body>
+</html>
