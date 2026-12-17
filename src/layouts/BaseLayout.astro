@@ -207,7 +207,11 @@ const isAbout = path.startsWith(`${base}/about`);
       }
 
       button.textContent = language === "ar" ? "EN" : "AR";
-
+window.dispatchEvent(
+  new CustomEvent("tracepoint-language-change", {
+    detail: { language }
+  })
+);
       try {
         localStorage.setItem("tracepoint-language", language);
       } catch {}
