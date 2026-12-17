@@ -1,1 +1,382 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
+const categories = [
+  { number: "01", name: "SOC & BLUE TEAM", desc: "Security operations, monitoring, and defensive workflows." },
+  { number: "02", name: "THREAT INTELLIGENCE", desc: "Threat actors, indicators, and intelligence analysis." },
+  { number: "03", name: "DETECTION ENGINEERING", desc: "Detection logic, rules, and behavioral analytics." },
+  { number: "04", name: "SECURITY TOOLS", desc: "Technical guides, configurations, and practical usage." }
+];
+
+const articles = [
+  {
+    id: "ART-001",
+    category: "DETECTION ENGINEERING",
+    status: "COMING SOON",
+    title: "Understanding Behavioral Detection",
+    desc: "Exploring how behavioral patterns help defenders identify suspicious activity beyond individual alerts.",
+    date: "IN DEVELOPMENT"
+  },
+  {
+    id: "ART-002",
+    category: "SOC & BLUE TEAM",
+    status: "COMING SOON",
+    title: "From Security Alert to Investigation",
+    desc: "A practical look at turning an initial security alert into a structured investigation.",
+    date: "IN DEVELOPMENT"
+  },
+  {
+    id: "ART-003",
+    category: "THREAT INTELLIGENCE",
+    status: "COMING SOON",
+    title: "Making Threat Intelligence Actionable",
+    desc: "Understanding how threat intelligence can support detection, investigation, and defensive decisions.",
+    date: "IN DEVELOPMENT"
+  }
+];
+---
+
+<BaseLayout
+  title="Technical Articles — TracePoint"
+  description="Technical cybersecurity articles, defensive security guides, and Blue Team knowledge."
+>
+  <section class="articles-hero">
+    <div class="wrap">
+      <div class="eyebrow">
+        <span class="status-indicator"></span>
+        TRACEPOINT / KNOWLEDGE BASE
+      </div>
+
+      <h1>
+        Technical Knowledge.<br />
+        <span>Practical Defense.</span>
+      </h1>
+
+      <p class="hero-description">
+        Technical articles exploring cybersecurity tools, defensive
+        techniques, detection methods, and the knowledge behind
+        effective security operations.
+      </p>
+
+      <div class="hero-meta">
+        <span>TECHNICAL ARTICLES</span>
+        <span>BLUE TEAM / SOC / THREAT INTELLIGENCE</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">01 / Explore by topic</div>
+          <h2>Knowledge domains</h2>
+        </div>
+
+        <p class="section-note">
+          Focused knowledge for security professionals and
+          defensive researchers.
+        </p>
+      </div>
+
+      <div class="category-grid">
+        {categories.map((category) => (
+          <article class="category-card">
+            <span class="category-number">{category.number}</span>
+            <h3>{category.name}</h3>
+            <p>{category.desc}</p>
+            <span class="category-arrow">↗</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section articles-section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">02 / Editorial archive</div>
+          <h2>Articles & insights</h2>
+        </div>
+
+        <span class="archive-label">EDITORIAL COLLECTION</span>
+      </div>
+
+      <div class="articles-grid">
+        {articles.map((article) => (
+          <article class="article-card">
+            <div class="article-meta">
+              <span class="tag">{article.category}</span>
+              <span>{article.id}</span>
+            </div>
+
+            <div class="article-status">{article.status}</div>
+
+            <h3>{article.title}</h3>
+
+            <p>{article.desc}</p>
+
+            <div class="article-footer">
+              <span>{article.date}</span>
+              <span>TRACEPOINT</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section editorial-note-section">
+    <div class="wrap editorial-note">
+      <div class="eyebrow">THE EDITORIAL APPROACH</div>
+
+      <h2>
+        Understand the technique.<br />
+        <span>Strengthen the defense.</span>
+      </h2>
+
+      <p>
+        TracePoint articles aim to make technical cybersecurity
+        knowledge accessible, practical, and relevant to defensive
+        security operations. Content will prioritize technical
+        accuracy, reproducible examples, and useful references.
+      </p>
+
+      <div class="editorial-principles">
+        <span>TECHNICAL ACCURACY</span>
+        <span>PRACTICAL EXAMPLES</span>
+        <span>DEFENSIVE VALUE</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .articles-hero {
+    position: relative;
+    padding: 100px 0 75px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 75% 40%, rgba(85,220,255,.09), transparent 45%),
+      var(--bg);
+  }
+
+  .articles-hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.12;
+    letter-spacing: -.055em;
+    margin: 35px 0 22px;
+  }
+
+  .articles-hero h1 span,
+  .editorial-note h2 span {
+    color: var(--cyan);
+  }
+
+  .hero-description {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 45px;
+    color: var(--muted);
+    font: .62rem var(--mono);
+    letter-spacing: .1em;
+  }
+
+  .status-indicator {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 12px var(--lime);
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .category-card {
+    position: relative;
+    min-height: 220px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    transition: .25s ease;
+  }
+
+  .category-card:hover,
+  .article-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+  }
+
+  .category-number {
+    color: var(--cyan);
+    font: 1.5rem var(--mono);
+  }
+
+  .category-card h3 {
+    margin: 30px 0 12px;
+    font: .75rem var(--mono);
+    color: var(--text);
+  }
+
+  .category-card p,
+  .article-card p {
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.8;
+  }
+
+  .category-arrow {
+    display: block;
+    margin-top: 18px;
+    color: var(--cyan);
+    text-align: right;
+  }
+
+  .articles-section {
+    background: rgba(13,20,30,.35);
+  }
+
+  .archive-label {
+    color: var(--muted);
+    font: .6rem var(--mono);
+    letter-spacing: .1em;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .article-card {
+    min-height: 330px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    transition: .25s ease;
+  }
+
+  .article-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font: .57rem var(--mono);
+  }
+
+  .article-status {
+    margin-top: 35px;
+    color: var(--lime);
+    font: .58rem var(--mono);
+    letter-spacing: .08em;
+  }
+
+  .article-card h3 {
+    margin: 15px 0;
+    font-size: 1.2rem;
+    line-height: 1.45;
+  }
+
+  .article-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: .55rem var(--mono);
+  }
+
+  .editorial-note {
+    padding: clamp(30px, 6vw, 65px);
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(ellipse at 80% 50%, rgba(85,220,255,.07), transparent 50%),
+      var(--panel);
+  }
+
+  .editorial-note h2 {
+    margin: 25px 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+  }
+
+  .editorial-note p {
+    max-width: 700px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .editorial-principles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .editorial-principles span {
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    color: var(--cyan);
+    font: .58rem var(--mono);
+    letter-spacing: .06em;
+  }
+
+  @media(max-width: 900px) {
+    .category-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .articles-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media(max-width: 600px) {
+    .articles-hero {
+      padding: 70px 0 55px;
+    }
+
+    .category-grid,
+    .articles-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-meta {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 15px;
+    }
+  }
+
+  @media(prefers-reduced-motion: reduce) {
+    .category-card,
+    .article-card {
+      transition: none;
+    }
+  }
+</style>
