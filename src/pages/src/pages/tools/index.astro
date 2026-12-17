@@ -1,1 +1,448 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
+const categories = [
+  {
+    number: "01",
+    name: "SIEM & LOG ANALYSIS",
+    desc: "Centralized security monitoring, log analysis, and event correlation."
+  },
+  {
+    number: "02",
+    name: "THREAT INTELLIGENCE",
+    desc: "Investigating indicators, malicious infrastructure, and threat context."
+  },
+  {
+    number: "03",
+    name: "NETWORK ANALYSIS",
+    desc: "Network traffic inspection, protocol analysis, and packet investigation."
+  },
+  {
+    number: "04",
+    name: "DIGITAL FORENSICS",
+    desc: "Examining digital artifacts, timelines, and endpoint evidence."
+  },
+  {
+    number: "05",
+    name: "ENDPOINT DETECTION",
+    desc: "Endpoint telemetry, process monitoring, and suspicious behavior analysis."
+  },
+  {
+    number: "06",
+    name: "DETECTION ENGINEERING",
+    desc: "Detection rules, queries, analytics, and defensive validation."
+  }
+];
+
+const tools = [
+  {
+    id: "TOOL-001",
+    name: "Splunk",
+    category: "SIEM & LOG ANALYSIS",
+    description: "Search, analyze, and correlate machine-generated data to investigate security events and identify suspicious activity.",
+    use: "Security monitoring / SIEM",
+    url: "https://www.splunk.com/"
+  },
+  {
+    id: "TOOL-002",
+    name: "Elastic Security",
+    category: "SIEM & LOG ANALYSIS",
+    description: "Explore security telemetry, investigate alerts, and analyze endpoint and network activity through the Elastic Stack.",
+    use: "SIEM / Security analytics",
+    url: "https://www.elastic.co/security"
+  },
+  {
+    id: "TOOL-003",
+    name: "Wireshark",
+    category: "NETWORK ANALYSIS",
+    description: "Inspect network packets and protocols to investigate communication patterns and suspicious network behavior.",
+    use: "Packet analysis",
+    url: "https://www.wireshark.org/"
+  },
+  {
+    id: "TOOL-004",
+    name: "VirusTotal",
+    category: "THREAT INTELLIGENCE",
+    description: "Enrich investigations by examining files, URLs, domains, and IP addresses using aggregated security intelligence.",
+    use: "IOC enrichment",
+    url: "https://www.virustotal.com/"
+  },
+  {
+    id: "TOOL-005",
+    name: "Wazuh",
+    category: "ENDPOINT DETECTION",
+    description: "Monitor endpoint activity, analyze security events, and support threat detection and incident response workflows.",
+    use: "Endpoint security / SIEM",
+    url: "https://wazuh.com/"
+  },
+  {
+    id: "TOOL-006",
+    name: "MITRE ATT&CK",
+    category: "DETECTION ENGINEERING",
+    description: "A knowledge base of adversary tactics and techniques used to understand attacker behavior and improve defensive coverage.",
+    use: "Adversary behavior mapping",
+    url: "https://attack.mitre.org/"
+  }
+];
+---
+
+<BaseLayout
+  title="Security Tools — TracePoint"
+  description="A defensive cybersecurity tools library covering SIEM, threat intelligence, network analysis, digital forensics, and detection engineering."
+>
+  <section class="tools-hero">
+    <div class="wrap">
+      <div class="eyebrow">
+        <span class="status-indicator"></span>
+        TRACEPOINT / TECHNICAL RESOURCES
+      </div>
+
+      <h1>
+        Know your tools.<br />
+        <span>Understand the evidence.</span>
+      </h1>
+
+      <p class="hero-description">
+        A curated library of cybersecurity tools used in security
+        monitoring, threat investigation, digital forensics,
+        and defensive operations.
+      </p>
+
+      <div class="hero-meta">
+        <span>DEFENSIVE SECURITY TOOLKIT</span>
+        <span>SOC / BLUE TEAM / THREAT HUNTING</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">01 / Tool categories</div>
+          <h2>Explore by capability</h2>
+        </div>
+
+        <p class="section-note">
+          Tools organized around practical defensive security workflows.
+        </p>
+      </div>
+
+      <div class="category-grid">
+        {categories.map((category) => (
+          <article class="category-card">
+            <span class="category-number">{category.number}</span>
+            <h3>{category.name}</h3>
+            <p>{category.desc}</p>
+            <span class="category-arrow">↗</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tools-library">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">02 / Tools directory</div>
+          <h2>Defensive security toolkit</h2>
+        </div>
+
+        <span class="archive-label">CURATED RESOURCES</span>
+      </div>
+
+      <div class="tools-grid">
+        {tools.map((tool) => (
+          <article class="tool-card">
+            <div class="tool-meta">
+              <span class="tag">{tool.category}</span>
+              <span>{tool.id}</span>
+            </div>
+
+            <h3>{tool.name}</h3>
+
+            <p>{tool.description}</p>
+
+            <div class="tool-use">
+              <span>PRIMARY USE</span>
+              <strong>{tool.use}</strong>
+            </div>
+
+            <a
+              class="tool-link"
+              href={tool.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              OFFICIAL WEBSITE ↗
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tools-note-section">
+    <div class="wrap tools-note">
+      <div class="eyebrow">THE TRACEPOINT TOOLKIT</div>
+
+      <h2>
+        A tool is only as useful<br />
+        <span>as the investigation behind it.</span>
+      </h2>
+
+      <p>
+        This library focuses on understanding what each tool does,
+        how defenders use it, what evidence it can reveal, and
+        where it fits within a security investigation.
+      </p>
+
+      <div class="tool-principles">
+        <span>TECHNICAL DOCUMENTATION</span>
+        <span>DEFENSIVE USE CASES</span>
+        <span>PRACTICAL WORKFLOWS</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tools-hero {
+    position: relative;
+    padding: 100px 0 75px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 75% 40%, rgba(85,220,255,.09), transparent 45%),
+      var(--bg);
+  }
+
+  .tools-hero h1 {
+    font-size: clamp(2.7rem, 7vw, 5.3rem);
+    line-height: 1.12;
+    letter-spacing: -.055em;
+    margin: 35px 0 22px;
+  }
+
+  .tools-hero h1 span,
+  .tools-note h2 span {
+    color: var(--cyan);
+  }
+
+  .hero-description {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 45px;
+    color: var(--muted);
+    font: .62rem var(--mono);
+    letter-spacing: .1em;
+  }
+
+  .status-indicator {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 12px var(--lime);
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .category-card {
+    min-height: 205px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    transition: .25s ease;
+  }
+
+  .category-card:hover,
+  .tool-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+  }
+
+  .category-number {
+    color: var(--cyan);
+    font: 1.5rem var(--mono);
+  }
+
+  .category-card h3 {
+    margin: 25px 0 12px;
+    font: .75rem var(--mono);
+  }
+
+  .category-card p,
+  .tool-card p {
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.8;
+  }
+
+  .category-arrow {
+    display: block;
+    margin-top: 15px;
+    color: var(--cyan);
+    text-align: right;
+  }
+
+  .tools-library {
+    background: rgba(13,20,30,.35);
+  }
+
+  .archive-label {
+    color: var(--muted);
+    font: .6rem var(--mono);
+    letter-spacing: .1em;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .tool-card {
+    min-height: 340px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    transition: .25s ease;
+  }
+
+  .tool-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font: .57rem var(--mono);
+  }
+
+  .tool-card h3 {
+    margin: 30px 0 12px;
+    font-size: 1.5rem;
+  }
+
+  .tool-use {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid var(--line);
+  }
+
+  .tool-use span {
+    color: var(--muted);
+    font: .55rem var(--mono);
+    letter-spacing: .1em;
+  }
+
+  .tool-use strong {
+    color: var(--cyan);
+    font-size: .75rem;
+    font-weight: 500;
+  }
+
+  .tool-link {
+    margin-top: auto;
+    padding-top: 25px;
+    color: var(--lime);
+    font: .62rem var(--mono);
+    letter-spacing: .06em;
+    text-decoration: none;
+  }
+
+  .tool-link:hover {
+    color: var(--cyan);
+  }
+
+  .tools-note {
+    padding: clamp(30px, 6vw, 65px);
+    border: 1px solid var(--line-strong);
+    background:
+      radial-gradient(ellipse at 80% 50%, rgba(85,220,255,.07), transparent 50%),
+      var(--panel);
+  }
+
+  .tools-note h2 {
+    margin: 25px 0;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.2;
+  }
+
+  .tools-note p {
+    max-width: 700px;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+
+  .tool-principles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .tool-principles span {
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    color: var(--cyan);
+    font: .58rem var(--mono);
+    letter-spacing: .06em;
+  }
+
+  @media(max-width: 900px) {
+    .category-grid,
+    .tools-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media(max-width: 600px) {
+    .tools-hero {
+      padding: 70px 0 55px;
+    }
+
+    .category-grid,
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-meta {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 15px;
+    }
+  }
+
+  @media(prefers-reduced-motion: reduce) {
+    .category-card,
+    .tool-card {
+      transition: none;
+    }
+  }
+</style>
