@@ -4,6 +4,6 @@ import { defineConfig } from "astro/config";
 // For https://USERNAME.github.io/tracepoint use base: "/tracepoint"
 // For https://USERNAME.github.io use base: "/"
 export default defineConfig({
-  site: "https://YOUR_GITHUB_USERNAME.github.io",
+  site: "https://wejdan45.github.io",
   base: "/tracepoint"
 });
