@@ -355,3 +355,95 @@ a:hover{color:var(--cyan)}
 :root[data-theme="light"] .page-hero {
   background: linear-gradient(110deg, rgba(0, 145, 190, .07), transparent 55%);
 }
+/* =================================
+   TRACEPOINT - ARABIC RTL SUPPORT
+================================= */
+
+html[dir="rtl"] body {
+  text-align: right;
+  font-family: "Manrope", sans-serif;
+}
+
+/* Navigation */
+
+html[dir="rtl"] .nav,
+html[dir="rtl"] .nav-links {
+  direction: rtl;
+}
+
+/* Eyebrow */
+
+html[dir="rtl"] .eyebrow {
+  flex-direction: row;
+}
+
+/* Hero */
+
+html[dir="rtl"] .hero h1,
+html[dir="rtl"] .page-hero h1 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+html[dir="rtl"] .hero:after {
+  right: auto;
+  left: -120px;
+}
+
+/* Content */
+
+html[dir="rtl"] .prose {
+  text-align: right;
+}
+
+html[dir="rtl"] .prose ul {
+  padding-left: 0;
+  padding-right: 22px;
+}
+
+/* Profile */
+
+html[dir="rtl"] .profile:before {
+  right: auto;
+  left: 24px;
+}
+
+html[dir="rtl"] .profile .role {
+  letter-spacing: 0;
+}
+
+/* Certifications */
+
+html[dir="rtl"] .cert-card .cert-number,
+html[dir="rtl"] .mono,
+html[dir="rtl"] .read-link {
+  letter-spacing: 0;
+}
+
+/* Research tags */
+
+html[dir="rtl"] .focus-tag {
+  letter-spacing: 0;
+}
+
+/* Notice */
+
+html[dir="rtl"] .notice {
+  border-left: 0;
+  border-right: 2px solid var(--cyan);
+}
+
+/* Footer */
+
+html[dir="rtl"] .footer-inner {
+  direction: rtl;
+}
+
+/* Mobile */
+
+@media(max-width:800px) {
+  html[dir="rtl"] .hero:after {
+    left: -260px;
+    right: auto;
+  }
+}
