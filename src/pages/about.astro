@@ -8,12 +8,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <section class="page-hero">
     <div class="wrap">
-      <div class="eyebrow">02 / About the platform</div>
+      <div class="eyebrow" data-i18n="eyebrow">02 / About the platform</div>
+
       <h1>
-        Research with evidence.<br />
-        <span style="color:var(--accent)">Defense with context.</span>
+        <span data-i18n="heroLine1">Research with evidence.</span><br />
+        <span style="color:var(--accent)" data-i18n="heroLine2">
+          Defense with context.
+        </span>
       </h1>
-      <p class="lead">
+
+      <p class="lead" data-i18n="heroDescription">
         TracePoint is an independent cybersecurity research platform
         documenting attacker behavior, digital evidence, and defensive detection.
       </p>
@@ -22,31 +26,31 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   <section class="wrap prose">
 
-    <h2>Why TracePoint exists</h2>
+    <h2 data-i18n="whyTitle">Why TracePoint exists</h2>
 
-    <p>
+    <p data-i18n="whyParagraph1">
       Security claims should be testable. TracePoint is built around a simple
       idea: explain what happened, show the evidence that supports it, and
       identify what defenders can learn from it.
     </p>
 
-    <p>
+    <p data-i18n="whyParagraph2">
       Research focuses on threat hunting, security operations, incident
       investigation, detection engineering, and the practical analysis
       of adversary techniques.
     </p>
 
-    <h2>Who is behind TracePoint?</h2>
+    <h2 data-i18n="whoTitle">Who is behind TracePoint?</h2>
 
     <div class="profile">
 
       <h3>Wejdan Alhajri</h3>
 
-      <div class="role">
+      <div class="role" data-i18n="role">
         FOUNDER & CYBERSECURITY RESEARCHER
       </div>
 
-      <p>
+      <p data-i18n="profileDescription">
         Cybersecurity graduate and defensive security researcher with a
         strong interest in Blue Team operations, Security Operations Centers
         (SOC), threat hunting, incident response, and detection engineering.
@@ -55,76 +59,78 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="program-badge">
         <div class="badge-icon">NCA</div>
         <div>
-          <strong>CyberPro+ Program Graduate</strong>
-          <span>National Cybersecurity Authority (NCA)</span>
+          <strong data-i18n="programTitle">CyberPro+ Program Graduate</strong>
+          <span data-i18n="programOrganization">
+            National Cybersecurity Authority (NCA)
+          </span>
         </div>
       </div>
 
-      <h3>Professional Certifications</h3>
+      <h3 data-i18n="certificationsTitle">Professional Certifications</h3>
 
-      <p class="mono">
+      <p class="mono" data-i18n="certificationsCount">
         07 / PROFESSIONAL CYBERSECURITY CERTIFICATIONS
       </p>
 
       <div class="cert-grid">
 
         <article class="cert-card">
-          <span class="cert-number">CERTIFICATION / 01</span>
+          <span class="cert-number" data-i18n="certNumber1">CERTIFICATION / 01</span>
           <strong>CompTIA Security+</strong>
           <small>CompTIA</small>
         </article>
 
         <article class="cert-card">
-          <span class="cert-number">CERTIFICATION / 02</span>
+          <span class="cert-number" data-i18n="certNumber2">CERTIFICATION / 02</span>
           <strong>CompTIA Network+</strong>
           <small>CompTIA</small>
         </article>
 
         <article class="cert-card">
-          <span class="cert-number">CERTIFICATION / 03</span>
+          <span class="cert-number" data-i18n="certNumber3">CERTIFICATION / 03</span>
           <strong>CompTIA Linux+</strong>
           <small>CompTIA</small>
         </article>
 
         <article class="cert-card">
-          <span class="cert-number">CERTIFICATION / 04</span>
+          <span class="cert-number" data-i18n="certNumber4">CERTIFICATION / 04</span>
           <strong>CompTIA CySA+</strong>
           <small>CompTIA</small>
         </article>
 
         <article class="cert-card">
-          <span class="cert-number">CERTIFICATION / 05</span>
+          <span class="cert-number" data-i18n="certNumber5">CERTIFICATION / 05</span>
           <strong>Certified SOC Analyst (CSA)</strong>
           <small>EC-Council</small>
         </article>
 
         <article class="cert-card">
-          <span class="cert-number">CERTIFICATION / 06</span>
+          <span class="cert-number" data-i18n="certNumber6">CERTIFICATION / 06</span>
           <strong>Certified Network Defender (CND)</strong>
           <small>EC-Council</small>
         </article>
 
         <article class="cert-card">
-          <span class="cert-number">CERTIFICATION / 07</span>
+          <span class="cert-number" data-i18n="certNumber7">CERTIFICATION / 07</span>
           <strong>eCTHP</strong>
           <small>INE</small>
         </article>
 
       </div>
 
-      <h3>Research Focus</h3>
+      <h3 data-i18n="focusTitle">Research Focus</h3>
 
       <div class="research-focus">
-        <span class="focus-tag">Blue Team & Defensive Security</span>
-        <span class="focus-tag">Security Operations & SOC Analysis</span>
-        <span class="focus-tag">Threat Hunting</span>
-        <span class="focus-tag">Threat Intelligence</span>
-        <span class="focus-tag">Incident Response</span>
-        <span class="focus-tag">Detection Engineering</span>
-        <span class="focus-tag">SIEM & Security Monitoring</span>
+        <span class="focus-tag" data-i18n="focus1">Blue Team & Defensive Security</span>
+        <span class="focus-tag" data-i18n="focus2">Security Operations & SOC Analysis</span>
+        <span class="focus-tag" data-i18n="focus3">Threat Hunting</span>
+        <span class="focus-tag" data-i18n="focus4">Threat Intelligence</span>
+        <span class="focus-tag" data-i18n="focus5">Incident Response</span>
+        <span class="focus-tag" data-i18n="focus6">Detection Engineering</span>
+        <span class="focus-tag" data-i18n="focus7">SIEM & Security Monitoring</span>
       </div>
 
-      <p>
+      <p data-i18n="missionParagraph">
         Through TracePoint, I aim to investigate cybersecurity threats,
         explore attacker techniques from a defensive perspective, and publish
         technical research supported by evidence, practical experiments,
@@ -133,33 +139,45 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <p class="social-links">
         <a class="read-link"
-           href="https://www.linkedin.com/in/wejdan-alhajeri12/"
+           href="https://www.linkedin.com/in/wejdan-al-hajeri12/"
            target="_blank"
-           rel="noreferrer">
+           rel="noreferrer"
+           data-i18n="linkedin">
           LINKEDIN PROFILE ↗
         </a>
 
         <a class="read-link"
            href="https://x.com/eeww_112"
            target="_blank"
-           rel="noreferrer">
+           rel="noreferrer"
+           data-i18n="xProfile">
           X PROFILE ↗
         </a>
       </p>
 
     </div>
 
-    <h2>Research standard</h2>
+    <h2 data-i18n="standardTitle">Research standard</h2>
 
     <ul>
-      <li>Separate observed facts from interpretation.</li>
-      <li>Reference sources and preserve relevant technical evidence.</li>
-      <li>Use controlled, authorized lab environments for demonstrations.</li>
-      <li>Disclose limitations and uncertainty instead of overstating conclusions.</li>
-      <li>Prioritize defensive understanding and responsible disclosure.</li>
+      <li data-i18n="standard1">
+        Separate observed facts from interpretation.
+      </li>
+      <li data-i18n="standard2">
+        Reference sources and preserve relevant technical evidence.
+      </li>
+      <li data-i18n="standard3">
+        Use controlled, authorized lab environments for demonstrations.
+      </li>
+      <li data-i18n="standard4">
+        Disclose limitations and uncertainty instead of overstating conclusions.
+      </li>
+      <li data-i18n="standard5">
+        Prioritize defensive understanding and responsible disclosure.
+      </li>
     </ul>
 
-    <div class="notice">
+    <div class="notice" data-i18n="notice">
       TracePoint is an independent research project. Views and research are
       personal and do not represent any employer, training provider,
       or other organization.
@@ -167,3 +185,147 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
   </section>
 </BaseLayout>
+
+<script>
+  const aboutTranslations = {
+    en: {
+      eyebrow: "02 / About the platform",
+      heroLine1: "Research with evidence.",
+      heroLine2: "Defense with context.",
+      heroDescription:
+        "TracePoint is an independent cybersecurity research platform documenting attacker behavior, digital evidence, and defensive detection.",
+
+      whyTitle: "Why TracePoint exists",
+      whyParagraph1:
+        "Security claims should be testable. TracePoint is built around a simple idea: explain what happened, show the evidence that supports it, and identify what defenders can learn from it.",
+      whyParagraph2:
+        "Research focuses on threat hunting, security operations, incident investigation, detection engineering, and the practical analysis of adversary techniques.",
+
+      whoTitle: "Who is behind TracePoint?",
+      role: "FOUNDER & CYBERSECURITY RESEARCHER",
+      profileDescription:
+        "Cybersecurity graduate and defensive security researcher with a strong interest in Blue Team operations, Security Operations Centers (SOC), threat hunting, incident response, and detection engineering.",
+
+      programTitle: "CyberPro+ Program Graduate",
+      programOrganization: "National Cybersecurity Authority (NCA)",
+
+      certificationsTitle: "Professional Certifications",
+      certificationsCount: "07 / PROFESSIONAL CYBERSECURITY CERTIFICATIONS",
+
+      certNumber1: "CERTIFICATION / 01",
+      certNumber2: "CERTIFICATION / 02",
+      certNumber3: "CERTIFICATION / 03",
+      certNumber4: "CERTIFICATION / 04",
+      certNumber5: "CERTIFICATION / 05",
+      certNumber6: "CERTIFICATION / 06",
+      certNumber7: "CERTIFICATION / 07",
+
+      focusTitle: "Research Focus",
+      focus1: "Blue Team & Defensive Security",
+      focus2: "Security Operations & SOC Analysis",
+      focus3: "Threat Hunting",
+      focus4: "Threat Intelligence",
+      focus5: "Incident Response",
+      focus6: "Detection Engineering",
+      focus7: "SIEM & Security Monitoring",
+
+      missionParagraph:
+        "Through TracePoint, I aim to investigate cybersecurity threats, explore attacker techniques from a defensive perspective, and publish technical research supported by evidence, practical experiments, and verifiable findings.",
+
+      linkedin: "LINKEDIN PROFILE ↗",
+      xProfile: "X PROFILE ↗",
+
+      standardTitle: "Research standard",
+      standard1: "Separate observed facts from interpretation.",
+      standard2: "Reference sources and preserve relevant technical evidence.",
+      standard3: "Use controlled, authorized lab environments for demonstrations.",
+      standard4: "Disclose limitations and uncertainty instead of overstating conclusions.",
+      standard5: "Prioritize defensive understanding and responsible disclosure.",
+
+      notice:
+        "TracePoint is an independent research project. Views and research are personal and do not represent any employer, training provider, or other organization."
+    },
+
+    ar: {
+      eyebrow: "02 / عن المنصة",
+      heroLine1: "بحث يستند إلى الأدلة.",
+      heroLine2: "ودفاع يفهم السياق.",
+      heroDescription:
+        "TracePoint منصة مستقلة للأبحاث السيبرانية، تُعنى بتوثيق سلوك المهاجمين والأدلة الرقمية وأساليب الكشف الدفاعي.",
+
+      whyTitle: "لماذا أُنشئت TracePoint؟",
+      whyParagraph1:
+        "ينبغي أن تكون الادعاءات الأمنية قابلة للتحقق. تقوم TracePoint على فكرة بسيطة: توضيح ما حدث، وعرض الأدلة التي تدعمه، وتحديد ما يمكن للمدافعين استخلاصه منه.",
+      whyParagraph2:
+        "تركز الأبحاث على صيد التهديدات، والعمليات الأمنية، والتحقيق في الحوادث، وهندسة الكشف، والتحليل العملي لتقنيات الجهات المهاجمة.",
+
+      whoTitle: "من يقف خلف TracePoint؟",
+      role: "المؤسسة وباحثة في الأمن السيبراني",
+      profileDescription:
+        "خريجة أمن سيبراني وباحثة في الأمن الدفاعي، أهتم بعمليات الفريق الأزرق (Blue Team)، ومراكز العمليات الأمنية (SOC)، وصيد التهديدات، والاستجابة للحوادث، وهندسة الكشف.",
+
+      programTitle: "خريجة برنامج CyberPro+",
+      programOrganization: "الهيئة الوطنية للأمن السيبراني (NCA)",
+
+      certificationsTitle: "الشهادات المهنية",
+      certificationsCount: "07 / شهادات مهنية في الأمن السيبراني",
+
+      certNumber1: "الشهادة / 01",
+      certNumber2: "الشهادة / 02",
+      certNumber3: "الشهادة / 03",
+      certNumber4: "الشهادة / 04",
+      certNumber5: "الشهادة / 05",
+      certNumber6: "الشهادة / 06",
+      certNumber7: "الشهادة / 07",
+
+      focusTitle: "مجالات البحث",
+      focus1: "الفريق الأزرق والأمن الدفاعي",
+      focus2: "العمليات الأمنية وتحليل SOC",
+      focus3: "صيد التهديدات",
+      focus4: "استخبارات التهديدات",
+      focus5: "الاستجابة للحوادث",
+      focus6: "هندسة الكشف",
+      focus7: "إدارة معلومات وأحداث الأمن والمراقبة (SIEM)",
+
+      missionParagraph:
+        "من خلال TracePoint، أسعى إلى التحقيق في التهديدات السيبرانية، واستكشاف تقنيات المهاجمين من منظور دفاعي، ونشر أبحاث تقنية تستند إلى الأدلة والتجارب العملية والنتائج القابلة للتحقق.",
+
+      linkedin: "الملف الشخصي على LinkedIn ↗",
+      xProfile: "الملف الشخصي على X ↗",
+
+      standardTitle: "معايير البحث",
+      standard1: "الفصل بين الحقائق المرصودة والتفسيرات.",
+      standard2: "الإشارة إلى المصادر والحفاظ على الأدلة التقنية ذات الصلة.",
+      standard3: "استخدام بيئات مختبرية مضبوطة ومصرح بها عند إجراء التجارب التوضيحية.",
+      standard4: "توضيح القيود ومواطن عدم اليقين بدلًا من المبالغة في الاستنتاجات.",
+      standard5: "إعطاء الأولوية للفهم الدفاعي والإفصاح المسؤول عن الثغرات.",
+
+      notice:
+        "TracePoint مشروع بحثي مستقل. الآراء والأبحاث المنشورة تعبّر عن وجهة نظر شخصية، ولا تمثل أي جهة عمل أو مزود تدريب أو أي جهة أخرى."
+    }
+  };
+
+  function applyAboutLanguage(language) {
+    const selected = aboutTranslations[language] || aboutTranslations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.getAttribute("data-i18n");
+
+      if (selected[key]) {
+        element.textContent = selected[key];
+      }
+    });
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }
+
+  const savedLanguage =
+    localStorage.getItem("tracepoint-language") || "en";
+
+  applyAboutLanguage(savedLanguage);
+
+  window.addEventListener("tracepoint-language-change", (event) => {
+    applyAboutLanguage(event.detail.language);
+  });
+</script>
