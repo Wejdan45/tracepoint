@@ -2,36 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const categories = [
-  {
-    number: "01",
-    name: "SIEM & LOG ANALYSIS",
-    desc: "Centralized security monitoring, log analysis, and event correlation."
-  },
-  {
-    number: "02",
-    name: "THREAT INTELLIGENCE",
-    desc: "Investigating indicators, malicious infrastructure, and threat context."
-  },
-  {
-    number: "03",
-    name: "NETWORK ANALYSIS",
-    desc: "Network traffic inspection, protocol analysis, and packet investigation."
-  },
-  {
-    number: "04",
-    name: "DIGITAL FORENSICS",
-    desc: "Examining digital artifacts, timelines, and endpoint evidence."
-  },
-  {
-    number: "05",
-    name: "ENDPOINT DETECTION",
-    desc: "Endpoint telemetry, process monitoring, and suspicious behavior analysis."
-  },
-  {
-    number: "06",
-    name: "DETECTION ENGINEERING",
-    desc: "Detection rules, queries, analytics, and defensive validation."
-  }
+  { number: "01", name: "SIEM & LOG ANALYSIS", desc: "Centralized security monitoring, log analysis, and event correlation.", key: "category1" },
+  { number: "02", name: "THREAT INTELLIGENCE", desc: "Investigating indicators, malicious infrastructure, and threat context.", key: "category2" },
+  { number: "03", name: "NETWORK ANALYSIS", desc: "Network traffic inspection, protocol analysis, and packet investigation.", key: "category3" },
+  { number: "04", name: "DIGITAL FORENSICS", desc: "Examining digital artifacts, timelines, and endpoint evidence.", key: "category4" },
+  { number: "05", name: "ENDPOINT DETECTION", desc: "Endpoint telemetry, process monitoring, and suspicious behavior analysis.", key: "category5" },
+  { number: "06", name: "DETECTION ENGINEERING", desc: "Detection rules, queries, analytics, and defensive validation.", key: "category6" }
 ];
 
 const tools = [
@@ -39,51 +15,191 @@ const tools = [
     id: "TOOL-001",
     name: "Splunk",
     category: "SIEM & LOG ANALYSIS",
+    categoryKey: "category1",
     description: "Search, analyze, and correlate machine-generated data to investigate security events and identify suspicious activity.",
+    descriptionKey: "tool1Desc",
     use: "Security monitoring / SIEM",
+    useKey: "tool1Use",
     url: "https://www.splunk.com/"
   },
   {
     id: "TOOL-002",
     name: "Elastic Security",
     category: "SIEM & LOG ANALYSIS",
+    categoryKey: "category1",
     description: "Explore security telemetry, investigate alerts, and analyze endpoint and network activity through the Elastic Stack.",
+    descriptionKey: "tool2Desc",
     use: "SIEM / Security analytics",
+    useKey: "tool2Use",
     url: "https://www.elastic.co/security"
   },
   {
     id: "TOOL-003",
     name: "Wireshark",
     category: "NETWORK ANALYSIS",
+    categoryKey: "category3",
     description: "Inspect network packets and protocols to investigate communication patterns and suspicious network behavior.",
+    descriptionKey: "tool3Desc",
     use: "Packet analysis",
+    useKey: "tool3Use",
     url: "https://www.wireshark.org/"
   },
   {
     id: "TOOL-004",
     name: "VirusTotal",
     category: "THREAT INTELLIGENCE",
+    categoryKey: "category2",
     description: "Enrich investigations by examining files, URLs, domains, and IP addresses using aggregated security intelligence.",
+    descriptionKey: "tool4Desc",
     use: "IOC enrichment",
+    useKey: "tool4Use",
     url: "https://www.virustotal.com/"
   },
   {
     id: "TOOL-005",
     name: "Wazuh",
     category: "ENDPOINT DETECTION",
+    categoryKey: "category5",
     description: "Monitor endpoint activity, analyze security events, and support threat detection and incident response workflows.",
+    descriptionKey: "tool5Desc",
     use: "Endpoint security / SIEM",
+    useKey: "tool5Use",
     url: "https://wazuh.com/"
   },
   {
     id: "TOOL-006",
     name: "MITRE ATT&CK",
     category: "DETECTION ENGINEERING",
+    categoryKey: "category6",
     description: "A knowledge base of adversary tactics and techniques used to understand attacker behavior and improve defensive coverage.",
+    descriptionKey: "tool6Desc",
     use: "Adversary behavior mapping",
+    useKey: "tool6Use",
     url: "https://attack.mitre.org/"
   }
 ];
+
+const toolsTranslations = {
+  en: {
+    eyebrow: "TRACEPOINT / TECHNICAL RESOURCES",
+    title1: "Know your tools.",
+    title2: "Understand the evidence.",
+    heroDescription: "A curated library of cybersecurity tools used in security monitoring, threat investigation, digital forensics, and defensive operations.",
+    heroMeta1: "DEFENSIVE SECURITY TOOLKIT",
+    heroMeta2: "SOC / BLUE TEAM / THREAT HUNTING",
+
+    categoriesEyebrow: "01 / Tool categories",
+    categoriesTitle: "Explore by capability",
+    categoriesNote: "Tools organized around practical defensive security workflows.",
+
+    category1: "SIEM & LOG ANALYSIS",
+    category1Desc: "Centralized security monitoring, log analysis, and event correlation.",
+    category2: "THREAT INTELLIGENCE",
+    category2Desc: "Investigating indicators, malicious infrastructure, and threat context.",
+    category3: "NETWORK ANALYSIS",
+    category3Desc: "Network traffic inspection, protocol analysis, and packet investigation.",
+    category4: "DIGITAL FORENSICS",
+    category4Desc: "Examining digital artifacts, timelines, and endpoint evidence.",
+    category5: "ENDPOINT DETECTION",
+    category5Desc: "Endpoint telemetry, process monitoring, and suspicious behavior analysis.",
+    category6: "DETECTION ENGINEERING",
+    category6Desc: "Detection rules, queries, analytics, and defensive validation.",
+
+    directoryEyebrow: "02 / Tools directory",
+    directoryTitle: "Defensive security toolkit",
+    archiveLabel: "CURATED RESOURCES",
+
+    primaryUse: "PRIMARY USE",
+    officialWebsite: "OFFICIAL WEBSITE",
+
+    tool1Desc: "Search, analyze, and correlate machine-generated data to investigate security events and identify suspicious activity.",
+    tool1Use: "Security monitoring / SIEM",
+
+    tool2Desc: "Explore security telemetry, investigate alerts, and analyze endpoint and network activity through the Elastic Stack.",
+    tool2Use: "SIEM / Security analytics",
+
+    tool3Desc: "Inspect network packets and protocols to investigate communication patterns and suspicious network behavior.",
+    tool3Use: "Packet analysis",
+
+    tool4Desc: "Enrich investigations by examining files, URLs, domains, and IP addresses using aggregated security intelligence.",
+    tool4Use: "IOC enrichment",
+
+    tool5Desc: "Monitor endpoint activity, analyze security events, and support threat detection and incident response workflows.",
+    tool5Use: "Endpoint security / SIEM",
+
+    tool6Desc: "A knowledge base of adversary tactics and techniques used to understand attacker behavior and improve defensive coverage.",
+    tool6Use: "Adversary behavior mapping",
+
+    toolkitEyebrow: "THE TRACEPOINT TOOLKIT",
+    noteTitle1: "A tool is only as useful",
+    noteTitle2: "as the investigation behind it.",
+    noteDescription: "This library focuses on understanding what each tool does, how defenders use it, what evidence it can reveal, and where it fits within a security investigation.",
+
+    principle1: "TECHNICAL DOCUMENTATION",
+    principle2: "DEFENSIVE USE CASES",
+    principle3: "PRACTICAL WORKFLOWS"
+  },
+
+  ar: {
+    eyebrow: "TRACEPOINT / الموارد التقنية",
+    title1: "تعرّف على أدواتك.",
+    title2: "وافهم الأدلة.",
+    heroDescription: "مكتبة مختارة من أدوات الأمن السيبراني المستخدمة في المراقبة الأمنية والتحقيق في التهديدات والتحليل الجنائي الرقمي والعمليات الدفاعية.",
+    heroMeta1: "مجموعة أدوات الأمن الدفاعي",
+    heroMeta2: "SOC / الفريق الأزرق / صيد التهديدات",
+
+    categoriesEyebrow: "01 / تصنيفات الأدوات",
+    categoriesTitle: "استكشف حسب المجال",
+    categoriesNote: "أدوات منظمة وفقًا لسير العمل العملي في الأمن الدفاعي.",
+
+    category1: "إدارة المعلومات الأمنية وتحليل السجلات",
+    category1Desc: "المراقبة الأمنية المركزية وتحليل السجلات وربط الأحداث.",
+    category2: "استخبارات التهديدات",
+    category2Desc: "التحقيق في المؤشرات والبنية التحتية الخبيثة وسياق التهديدات.",
+    category3: "تحليل الشبكات",
+    category3Desc: "فحص حركة مرور الشبكة وتحليل البروتوكولات والحزم.",
+    category4: "التحليل الجنائي الرقمي",
+    category4Desc: "فحص الآثار الرقمية والخطوط الزمنية وأدلة الأجهزة الطرفية.",
+    category5: "الكشف على الأجهزة الطرفية",
+    category5Desc: "بيانات الأجهزة الطرفية ومراقبة العمليات وتحليل السلوك المشبوه.",
+    category6: "هندسة الكشف",
+    category6Desc: "قواعد الكشف والاستعلامات والتحليلات والتحقق الدفاعي.",
+
+    directoryEyebrow: "02 / دليل الأدوات",
+    directoryTitle: "مجموعة أدوات الأمن الدفاعي",
+    archiveLabel: "موارد مختارة",
+
+    primaryUse: "الاستخدام الأساسي",
+    officialWebsite: "الموقع الرسمي",
+
+    tool1Desc: "البحث في البيانات التي تولدها الأنظمة وتحليلها وربطها للتحقيق في الأحداث الأمنية وتحديد الأنشطة المشبوهة.",
+    tool1Use: "المراقبة الأمنية / SIEM",
+
+    tool2Desc: "استكشاف البيانات الأمنية والتحقيق في التنبيهات وتحليل أنشطة الأجهزة الطرفية والشبكات من خلال Elastic Stack.",
+    tool2Use: "SIEM / التحليلات الأمنية",
+
+    tool3Desc: "فحص حزم الشبكة والبروتوكولات للتحقيق في أنماط الاتصال والسلوكيات المشبوهة على الشبكة.",
+    tool3Use: "تحليل حزم الشبكة",
+
+    tool4Desc: "إثراء التحقيقات من خلال فحص الملفات والروابط والنطاقات وعناوين IP بالاستفادة من المعلومات الأمنية المجمعة.",
+    tool4Use: "إثراء مؤشرات الاختراق IOC",
+
+    tool5Desc: "مراقبة أنشطة الأجهزة الطرفية وتحليل الأحداث الأمنية ودعم اكتشاف التهديدات وسير عمل الاستجابة للحوادث.",
+    tool5Use: "أمن الأجهزة الطرفية / SIEM",
+
+    tool6Desc: "قاعدة معرفية لتكتيكات وتقنيات الخصوم، تُستخدم لفهم سلوك المهاجمين وتحسين التغطية الدفاعية.",
+    tool6Use: "تصنيف سلوك الخصوم",
+
+    toolkitEyebrow: "مجموعة أدوات TRACEPOINT",
+    noteTitle1: "لا تكمن قيمة الأداة",
+    noteTitle2: "إلا في التحقيق الذي تدعمه.",
+    noteDescription: "تركز هذه المكتبة على فهم وظيفة كل أداة، وكيفية استخدامها من قبل المدافعين، والأدلة التي يمكن أن تكشفها، ودورها ضمن التحقيقات الأمنية.",
+
+    principle1: "التوثيق التقني",
+    principle2: "حالات الاستخدام الدفاعي",
+    principle3: "سير العمل العملي"
+  }
+};
 ---
 
 <BaseLayout
@@ -94,23 +210,22 @@ const tools = [
     <div class="wrap">
       <div class="eyebrow">
         <span class="status-indicator"></span>
-        TRACEPOINT / TECHNICAL RESOURCES
+        <span data-i18n="eyebrow">TRACEPOINT / TECHNICAL RESOURCES</span>
       </div>
 
       <h1>
-        Know your tools.<br />
-        <span>Understand the evidence.</span>
+        <span data-i18n="title1">Know your tools.</span><br />
+        <span data-i18n="title2">Understand the evidence.</span>
       </h1>
 
-      <p class="hero-description">
-        A curated library of cybersecurity tools used in security
-        monitoring, threat investigation, digital forensics,
-        and defensive operations.
+      <p class="hero-description" data-i18n="heroDescription">
+        A curated library of cybersecurity tools used in security monitoring,
+        threat investigation, digital forensics, and defensive operations.
       </p>
 
       <div class="hero-meta">
-        <span>DEFENSIVE SECURITY TOOLKIT</span>
-        <span>SOC / BLUE TEAM / THREAT HUNTING</span>
+        <span data-i18n="heroMeta1">DEFENSIVE SECURITY TOOLKIT</span>
+        <span data-i18n="heroMeta2">SOC / BLUE TEAM / THREAT HUNTING</span>
       </div>
     </div>
   </section>
@@ -119,11 +234,11 @@ const tools = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow">01 / Tool categories</div>
-          <h2>Explore by capability</h2>
+          <div class="eyebrow" data-i18n="categoriesEyebrow">01 / Tool categories</div>
+          <h2 data-i18n="categoriesTitle">Explore by capability</h2>
         </div>
 
-        <p class="section-note">
+        <p class="section-note" data-i18n="categoriesNote">
           Tools organized around practical defensive security workflows.
         </p>
       </div>
@@ -132,8 +247,8 @@ const tools = [
         {categories.map((category) => (
           <article class="category-card">
             <span class="category-number">{category.number}</span>
-            <h3>{category.name}</h3>
-            <p>{category.desc}</p>
+            <h3 data-i18n={category.key}>{category.name}</h3>
+            <p data-i18n={`${category.key}Desc`}>{category.desc}</p>
             <span class="category-arrow">↗</span>
           </article>
         ))}
@@ -145,28 +260,28 @@ const tools = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow">02 / Tools directory</div>
-          <h2>Defensive security toolkit</h2>
+          <div class="eyebrow" data-i18n="directoryEyebrow">02 / Tools directory</div>
+          <h2 data-i18n="directoryTitle">Defensive security toolkit</h2>
         </div>
 
-        <span class="archive-label">CURATED RESOURCES</span>
+        <span class="archive-label" data-i18n="archiveLabel">CURATED RESOURCES</span>
       </div>
 
       <div class="tools-grid">
-        {tools.map((tool) => (
+        {tools.map((tool, index) => (
           <article class="tool-card">
             <div class="tool-meta">
-              <span class="tag">{tool.category}</span>
+              <span class="tag" data-i18n={tool.categoryKey}>{tool.category}</span>
               <span>{tool.id}</span>
             </div>
 
             <h3>{tool.name}</h3>
 
-            <p>{tool.description}</p>
+            <p data-i18n={tool.descriptionKey}>{tool.description}</p>
 
             <div class="tool-use">
-              <span>PRIMARY USE</span>
-              <strong>{tool.use}</strong>
+              <span data-i18n="primaryUse">PRIMARY USE</span>
+              <strong data-i18n={tool.useKey}>{tool.use}</strong>
             </div>
 
             <a
@@ -175,7 +290,7 @@ const tools = [
               target="_blank"
               rel="noopener noreferrer"
             >
-              OFFICIAL WEBSITE ↗
+              <span data-i18n="officialWebsite">OFFICIAL WEBSITE</span> ↗
             </a>
           </article>
         ))}
@@ -185,27 +300,53 @@ const tools = [
 
   <section class="section tools-note-section">
     <div class="wrap tools-note">
-      <div class="eyebrow">THE TRACEPOINT TOOLKIT</div>
+      <div class="eyebrow" data-i18n="toolkitEyebrow">THE TRACEPOINT TOOLKIT</div>
 
       <h2>
-        A tool is only as useful<br />
-        <span>as the investigation behind it.</span>
+        <span data-i18n="noteTitle1">A tool is only as useful</span><br />
+        <span data-i18n="noteTitle2">as the investigation behind it.</span>
       </h2>
 
-      <p>
+      <p data-i18n="noteDescription">
         This library focuses on understanding what each tool does,
         how defenders use it, what evidence it can reveal, and
         where it fits within a security investigation.
       </p>
 
       <div class="tool-principles">
-        <span>TECHNICAL DOCUMENTATION</span>
-        <span>DEFENSIVE USE CASES</span>
-        <span>PRACTICAL WORKFLOWS</span>
+        <span data-i18n="principle1">TECHNICAL DOCUMENTATION</span>
+        <span data-i18n="principle2">DEFENSIVE USE CASES</span>
+        <span data-i18n="principle3">PRACTICAL WORKFLOWS</span>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script define:vars={{ toolsTranslations }}>
+  function applyToolsLanguage(language) {
+    const selected = toolsTranslations[language] || toolsTranslations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.getAttribute("data-i18n");
+
+      if (selected[key]) {
+        element.textContent = selected[key];
+      }
+    });
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }
+
+  const savedLanguage =
+    localStorage.getItem("tracepoint-language") || "en";
+
+  applyToolsLanguage(savedLanguage);
+
+  window.addEventListener("tracepoint-language-change", (event) => {
+    applyToolsLanguage(event.detail.language);
+  });
+</script>
 
 <style>
   .tools-hero {
