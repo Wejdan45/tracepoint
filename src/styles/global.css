@@ -447,3 +447,14 @@ html[dir="rtl"] .footer-inner {
     right: auto;
   }
 }
+/* =================================
+   TRACEPOINT - RTL ENGLISH TEXT FIX
+================================= */
+
+html[dir="rtl"] .cert-card strong,
+html[dir="rtl"] .cert-card small,
+html[dir="rtl"] .profile h3:first-child {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+}
