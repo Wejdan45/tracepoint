@@ -12,28 +12,135 @@ const articles = [
   {
     id: "ART-001",
     category: "DETECTION ENGINEERING",
+    categoryKey: "category3",
     status: "COMING SOON",
     title: "Understanding Behavioral Detection",
+    titleKey: "article1Title",
     desc: "Exploring how behavioral patterns help defenders identify suspicious activity beyond individual alerts.",
+    descKey: "article1Desc",
     date: "IN DEVELOPMENT"
   },
   {
     id: "ART-002",
     category: "SOC & BLUE TEAM",
+    categoryKey: "category1",
     status: "COMING SOON",
     title: "From Security Alert to Investigation",
+    titleKey: "article2Title",
     desc: "A practical look at turning an initial security alert into a structured investigation.",
+    descKey: "article2Desc",
     date: "IN DEVELOPMENT"
   },
   {
     id: "ART-003",
     category: "THREAT INTELLIGENCE",
+    categoryKey: "category2",
     status: "COMING SOON",
     title: "Making Threat Intelligence Actionable",
+    titleKey: "article3Title",
     desc: "Understanding how threat intelligence can support detection, investigation, and defensive decisions.",
+    descKey: "article3Desc",
     date: "IN DEVELOPMENT"
   }
 ];
+
+const articlesTranslations = {
+  en: {
+    eyebrow: "TRACEPOINT / KNOWLEDGE BASE",
+    title1: "Technical Knowledge.",
+    title2: "Practical Defense.",
+    heroDescription: "Technical articles exploring cybersecurity tools, defensive techniques, detection methods, and the knowledge behind effective security operations.",
+    heroMeta1: "TECHNICAL ARTICLES",
+    heroMeta2: "BLUE TEAM / SOC / THREAT INTELLIGENCE",
+
+    explore: "01 / Explore by topic",
+    domains: "Knowledge domains",
+    sectionNote: "Focused knowledge for security professionals and defensive researchers.",
+
+    category1: "SOC & BLUE TEAM",
+    category1Desc: "Security operations, monitoring, and defensive workflows.",
+    category2: "THREAT INTELLIGENCE",
+    category2Desc: "Threat actors, indicators, and intelligence analysis.",
+    category3: "DETECTION ENGINEERING",
+    category3Desc: "Detection logic, rules, and behavioral analytics.",
+    category4: "SECURITY TOOLS",
+    category4Desc: "Technical guides, configurations, and practical usage.",
+
+    editorialArchive: "02 / Editorial archive",
+    articlesInsights: "Articles & insights",
+    editorialCollection: "EDITORIAL COLLECTION",
+
+    articleStatus: "COMING SOON",
+    articleDate: "IN DEVELOPMENT",
+
+    article1Title: "Understanding Behavioral Detection",
+    article1Desc: "Exploring how behavioral patterns help defenders identify suspicious activity beyond individual alerts.",
+
+    article2Title: "From Security Alert to Investigation",
+    article2Desc: "A practical look at turning an initial security alert into a structured investigation.",
+
+    article3Title: "Making Threat Intelligence Actionable",
+    article3Desc: "Understanding how threat intelligence can support detection, investigation, and defensive decisions.",
+
+    editorialApproach: "THE EDITORIAL APPROACH",
+    editorialTitle1: "Understand the technique.",
+    editorialTitle2: "Strengthen the defense.",
+    editorialDescription: "TracePoint articles aim to make technical cybersecurity knowledge accessible, practical, and relevant to defensive security operations. Content will prioritize technical accuracy, reproducible examples, and useful references.",
+
+    principle1: "TECHNICAL ACCURACY",
+    principle2: "PRACTICAL EXAMPLES",
+    principle3: "DEFENSIVE VALUE",
+    tracepoint: "TRACEPOINT"
+  },
+
+  ar: {
+    eyebrow: "TRACEPOINT / قاعدة المعرفة",
+    title1: "معرفة تقنية.",
+    title2: "دفاع عملي.",
+    heroDescription: "مقالات تقنية تستكشف أدوات الأمن السيبراني، والتقنيات الدفاعية، وأساليب الكشف، والمعرفة اللازمة لعمليات أمنية فعّالة.",
+    heroMeta1: "مقالات تقنية",
+    heroMeta2: "الفريق الأزرق / SOC / استخبارات التهديدات",
+
+    explore: "01 / استكشف حسب المجال",
+    domains: "المجالات المعرفية",
+    sectionNote: "معرفة متخصصة للمختصين في الأمن السيبراني والباحثين في الأمن الدفاعي.",
+
+    category1: "عمليات الأمن والفريق الأزرق",
+    category1Desc: "العمليات الأمنية والمراقبة وسير العمل الدفاعي.",
+    category2: "استخبارات التهديدات",
+    category2Desc: "الجهات المهددة والمؤشرات وتحليل المعلومات الاستخباراتية.",
+    category3: "هندسة الكشف",
+    category3Desc: "منطق الكشف والقواعد والتحليلات السلوكية.",
+    category4: "الأدوات الأمنية",
+    category4Desc: "الأدلة التقنية والإعدادات والاستخدام العملي.",
+
+    editorialArchive: "02 / أرشيف المقالات",
+    articlesInsights: "المقالات والرؤى",
+    editorialCollection: "مجموعة المقالات",
+
+    articleStatus: "قريبًا",
+    articleDate: "قيد التطوير",
+
+    article1Title: "فهم الكشف السلوكي",
+    article1Desc: "استكشاف كيف تساعد الأنماط السلوكية المدافعين على اكتشاف الأنشطة المشبوهة بما يتجاوز التنبيهات الفردية.",
+
+    article2Title: "من التنبيه الأمني إلى التحقيق",
+    article2Desc: "نظرة عملية على تحويل التنبيه الأمني الأولي إلى تحقيق منظم.",
+
+    article3Title: "تحويل استخبارات التهديدات إلى إجراءات عملية",
+    article3Desc: "فهم كيفية توظيف استخبارات التهديدات في الكشف والتحقيق واتخاذ القرارات الدفاعية.",
+
+    editorialApproach: "المنهج التحريري",
+    editorialTitle1: "افهم التقنية.",
+    editorialTitle2: "عزّز الدفاع.",
+    editorialDescription: "تهدف مقالات TracePoint إلى جعل المعرفة التقنية في الأمن السيبراني متاحة وعملية ومرتبطة بعمليات الأمن الدفاعي. وستركز المحتويات على الدقة التقنية والأمثلة القابلة للتطبيق والمراجع المفيدة.",
+
+    principle1: "الدقة التقنية",
+    principle2: "أمثلة عملية",
+    principle3: "قيمة دفاعية",
+    tracepoint: "TRACEPOINT"
+  }
+};
 ---
 
 <BaseLayout
@@ -44,23 +151,23 @@ const articles = [
     <div class="wrap">
       <div class="eyebrow">
         <span class="status-indicator"></span>
-        TRACEPOINT / KNOWLEDGE BASE
+        <span data-i18n="eyebrow">TRACEPOINT / KNOWLEDGE BASE</span>
       </div>
 
       <h1>
-        Technical Knowledge.<br />
-        <span>Practical Defense.</span>
+        <span data-i18n="title1">Technical Knowledge.</span><br />
+        <span data-i18n="title2">Practical Defense.</span>
       </h1>
 
-      <p class="hero-description">
+      <p class="hero-description" data-i18n="heroDescription">
         Technical articles exploring cybersecurity tools, defensive
         techniques, detection methods, and the knowledge behind
         effective security operations.
       </p>
 
       <div class="hero-meta">
-        <span>TECHNICAL ARTICLES</span>
-        <span>BLUE TEAM / SOC / THREAT INTELLIGENCE</span>
+        <span data-i18n="heroMeta1">TECHNICAL ARTICLES</span>
+        <span data-i18n="heroMeta2">BLUE TEAM / SOC / THREAT INTELLIGENCE</span>
       </div>
     </div>
   </section>
@@ -69,11 +176,11 @@ const articles = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow">01 / Explore by topic</div>
-          <h2>Knowledge domains</h2>
+          <div class="eyebrow" data-i18n="explore">01 / Explore by topic</div>
+          <h2 data-i18n="domains">Knowledge domains</h2>
         </div>
 
-        <p class="section-note">
+        <p class="section-note" data-i18n="sectionNote">
           Focused knowledge for security professionals and
           defensive researchers.
         </p>
@@ -83,8 +190,15 @@ const articles = [
         {categories.map((category) => (
           <article class="category-card">
             <span class="category-number">{category.number}</span>
-            <h3>{category.name}</h3>
-            <p>{category.desc}</p>
+
+            <h3 data-i18n={`category${Number(category.number)}`}>
+              {category.name}
+            </h3>
+
+            <p data-i18n={`category${Number(category.number)}Desc`}>
+              {category.desc}
+            </p>
+
             <span class="category-arrow">↗</span>
           </article>
         ))}
@@ -96,30 +210,44 @@ const articles = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="eyebrow">02 / Editorial archive</div>
-          <h2>Articles & insights</h2>
+          <div class="eyebrow" data-i18n="editorialArchive">
+            02 / Editorial archive
+          </div>
+
+          <h2 data-i18n="articlesInsights">Articles & insights</h2>
         </div>
 
-        <span class="archive-label">EDITORIAL COLLECTION</span>
+        <span class="archive-label" data-i18n="editorialCollection">
+          EDITORIAL COLLECTION
+        </span>
       </div>
 
       <div class="articles-grid">
         {articles.map((article) => (
           <article class="article-card">
             <div class="article-meta">
-              <span class="tag">{article.category}</span>
+              <span class="tag" data-i18n={article.categoryKey}>
+                {article.category}
+              </span>
+
               <span>{article.id}</span>
             </div>
 
-            <div class="article-status">{article.status}</div>
+            <div class="article-status" data-i18n="articleStatus">
+              {article.status}
+            </div>
 
-            <h3>{article.title}</h3>
+            <h3 data-i18n={article.titleKey}>
+              {article.title}
+            </h3>
 
-            <p>{article.desc}</p>
+            <p data-i18n={article.descKey}>
+              {article.desc}
+            </p>
 
             <div class="article-footer">
-              <span>{article.date}</span>
-              <span>TRACEPOINT</span>
+              <span data-i18n="articleDate">{article.date}</span>
+              <span data-i18n="tracepoint">TRACEPOINT</span>
             </div>
           </article>
         ))}
@@ -129,14 +257,16 @@ const articles = [
 
   <section class="section editorial-note-section">
     <div class="wrap editorial-note">
-      <div class="eyebrow">THE EDITORIAL APPROACH</div>
+      <div class="eyebrow" data-i18n="editorialApproach">
+        THE EDITORIAL APPROACH
+      </div>
 
       <h2>
-        Understand the technique.<br />
-        <span>Strengthen the defense.</span>
+        <span data-i18n="editorialTitle1">Understand the technique.</span><br />
+        <span data-i18n="editorialTitle2">Strengthen the defense.</span>
       </h2>
 
-      <p>
+      <p data-i18n="editorialDescription">
         TracePoint articles aim to make technical cybersecurity
         knowledge accessible, practical, and relevant to defensive
         security operations. Content will prioritize technical
@@ -144,13 +274,40 @@ const articles = [
       </p>
 
       <div class="editorial-principles">
-        <span>TECHNICAL ACCURACY</span>
-        <span>PRACTICAL EXAMPLES</span>
-        <span>DEFENSIVE VALUE</span>
+        <span data-i18n="principle1">TECHNICAL ACCURACY</span>
+        <span data-i18n="principle2">PRACTICAL EXAMPLES</span>
+        <span data-i18n="principle3">DEFENSIVE VALUE</span>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script define:vars={{ articlesTranslations }}>
+  function applyArticlesLanguage(language) {
+    const selected =
+      articlesTranslations[language] || articlesTranslations.en;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.getAttribute("data-i18n");
+
+      if (selected[key]) {
+        element.textContent = selected[key];
+      }
+    });
+
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  }
+
+  const savedLanguage =
+    localStorage.getItem("tracepoint-language") || "en";
+
+  applyArticlesLanguage(savedLanguage);
+
+  window.addEventListener("tracepoint-language-change", (event) => {
+    applyArticlesLanguage(event.detail.language);
+  });
+</script>
 
 <style>
   .articles-hero {
